@@ -2,7 +2,9 @@
 
 The Arduino reads a push button on pin 2, prints the value over serial, and lights the onboard LED while the button is pressed. It is written in C++ with PlatformIO: [src/main.cpp](src/main.cpp).
 
-_Photo coming soon._
+![Push button with a 10k pull-up resistor, wired to an Arduino](photo.jpg)
+
+The photo shows version 1, with the external 10k resistor. The board is running the version 2 program, which works with either wiring.
 
 ## Wiring
 
@@ -13,10 +15,10 @@ I built it two ways.
 | Part | From | To |
 | --- | --- | --- |
 | Red wire | Arduino 5V | row 5 |
-| 10k resistor | row 5 | row 10 |
-| Pin 2 wire | Arduino pin 2 | row 10 |
-| Button | row 10 | row 12 |
-| Black wire | Arduino GND | row 12 |
+| 10k resistor | row 5 | row 9 |
+| Pin 2 wire | Arduino pin 2 | row 9 |
+| Button | row 9 | row 11 |
+| Black wire | Arduino GND | row 11 |
 
 ![Pin 2 reads 5 V with the button open and 0 V with it pressed](wiring.png)
 
