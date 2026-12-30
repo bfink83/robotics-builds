@@ -1,8 +1,20 @@
 # Day 14: Switching a motor with a transistor
 
+## Summary
+
 A small DC motor runs from an AA battery, and a 2N2222 transistor turns it on and off. A small current from the Arduino controls the much larger motor current. I first switched it by hand, then from code: [src/main.cpp](src/main.cpp) runs the motor for 2 seconds, stops it for 2 seconds, and repeats.
 
 ![Motor circuit with the red wire going to Arduino pin 9](photo-code.jpg)
+
+## My log
+
+**What I learned**
+
+> Built a circuit with a transistor (2N2222) switching a motor. Hooked the motor up to its own input source, AA battery, while the Arduino sent the signal to the transistor's base to allow the big current to flow from collector to emitter. The small signal current and big current exit through the emitter together and return to Arduino GND and battery - terminal (shared ground). Included a flyback diode, which faces backwards in the circuit so it blocks current from passing through it unless it's from the motor's coils and cycles it back through the motor until the current dissipates, preventing voltage spikes and damaging the transistor. If the diode is put in facing forwards in the circuit, then the current would pass through the diode and skip the motor.
+
+**What tripped me up**
+
+> In my calculations prior to building the circuit, I messed up the units for mA and A. I wrote 3.33 mA for the stall current when it was really 3.33 A. V/ohms = A not mA. V/kohms = mA
 
 ## Wiring
 
@@ -49,11 +61,6 @@ The motor had no markings, so I measured it before choosing a supply. 3.3 A is f
 - Version 1: connecting the red wire to row 15 makes the motor spin.
 - Version 2: the motor runs for 2 seconds and stops for 2 seconds, over and over.
 - Before building the circuit, I ran the motor straight from the battery. Swapping its two wires seemed to reverse the direction, though it was hard to see.
-
-## What I learned
-
-- The two supplies need a shared ground. The base current and the motor current both leave through the emitter, and each has to get back to its own supply.
-- When the motor switches off, its coil keeps pushing current. The flyback diode gives that current a safe loop. Without it, the voltage spike can kill the transistor.
 
 ## What broke
 

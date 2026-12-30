@@ -1,8 +1,24 @@
 # Day 13: Charging a capacitor
 
-A 100 µF capacitor charges from 5 V through a 10k resistor, slowly enough to watch on a multimeter. There is no code.
+## Summary
+
+A 100 µF capacitor charges from 5 V through a 10k resistor, slowly enough to watch on a multimeter. It reached 4.95 V. When I unplugged the power, I watched the voltage fall quickly at first and then very slowly. There is no code.
 
 ![Capacitor and resistor on a breadboard](photo.jpg)
+
+## My log
+
+**What I learned**
+
+> Built my first circuit with a capacitor. Learned capacitors fill quickly at the beginning then slower towards the end because they are storing charge and taking voltage from the rest of the circuit, lowering the current and in turn slowing down the charging. Works in reverse when the input source is disconnected as well. A capacitor allows a chip to keep running through a short dip in the supply because the charge is stored and will release when input is affected. The component would be connected in parallel to the capacitor so it can still receive current when capacitor is full. Also, when in parallel, the chip and capacitor share the same voltage, so the capacitor can feed the chip directly when the supply dips.
+>
+> Numbers: 100 µF through 10k ohms, 1s time constant, read 4.95V when full.
+>
+> The stripe on the capacitor marks the negative side, goes toward GND. Capacitor holds charge after unplugging, so have to empty it before changing the circuit.
+
+**What tripped me up**
+
+> Nothing
 
 ## Wiring
 
@@ -25,12 +41,6 @@ This type of capacitor only works one way round. The stripe marks the negative l
 | Voltage when full | 5 V | 4.95 V |
 
 After I unplugged the power, the voltage fell quickly at first and then very slowly.
-
-## What I learned
-
-- As the capacitor fills, less voltage is left across the resistor, so less current flows and charging slows down.
-- A capacitor in parallel with a chip keeps it running through a short dip in the supply.
-- It holds its charge after the power is off, so empty it before changing the circuit.
 
 ## What broke
 

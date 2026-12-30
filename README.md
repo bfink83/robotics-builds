@@ -1,6 +1,6 @@
 # Robotics Builds
 
-My hands-on electronics and robotics work, one folder per build. Each one has a photo, the wiring, what I predicted, what I measured, and what broke.
+My hands-on electronics and robotics work, one folder per build. Each one has a short summary, my own log entry from that day, a photo, the wiring, and what I measured.
 
 | Build | What it shows |
 | --- | --- |
