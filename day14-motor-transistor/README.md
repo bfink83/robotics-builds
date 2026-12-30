@@ -1,12 +1,12 @@
 # Day 14: Switching a motor with a transistor
 
-A small DC motor runs from an AA battery, and a 2N2222 transistor turns it on and off. A small current from the Arduino's 5 V pin controls the much larger motor current. I switch it by hand here, so there is no code yet.
+A small DC motor runs from an AA battery, and a 2N2222 transistor turns it on and off. A small current from the Arduino controls the much larger motor current. I first switched it by hand, then from code: [src/main.cpp](src/main.cpp) runs the motor for 2 seconds, stops it for 2 seconds, and repeats.
 
-![Motor, AA battery and transistor circuit on a breadboard](photo.jpg)
-
-In the photo the motor is off: the red wire is parked on the far side of the center gap, which isn't connected to the resistor.
+![Motor circuit with the red wire going to Arduino pin 9](photo-code.jpg)
 
 ## Wiring
+
+The schematic shows version 1, switched by hand.
 
 ![Schematic: the transistor sits between the motor and GND, with a diode across the motor](wiring.png)
 
@@ -18,7 +18,21 @@ In the photo the motor is off: the red wire is parked on the far side of the cen
 | 1N4007 flyback diode | row 22 | row 25 (striped end) |
 | AA battery | + to row 25 | − to row 20 |
 | Black wire | Arduino GND | row 20 |
-| Red wire (the switch) | Arduino 5V | row 15 to turn the motor on |
+| Red wire (the switch) | see below | row 15 |
+
+Only the red wire changes between the two versions:
+
+- **Version 1, by hand:** from Arduino 5V. Connecting it to row 15 turns the motor on.
+- **Version 2, from code:** from Arduino digital pin 9, which the program sets high and low.
+
+<details>
+<summary>Photo of version 1</summary>
+
+The motor is off here: the red wire is parked on the far side of the center gap, which isn't connected to the resistor.
+
+![Motor circuit switched by hand](photo.jpg)
+
+</details>
 
 ## The numbers
 
@@ -32,7 +46,8 @@ The motor had no markings, so I measured it before choosing a supply. 3.3 A is f
 
 ## Results
 
-- Connecting the red wire to row 15 makes the motor spin.
+- Version 1: connecting the red wire to row 15 makes the motor spin.
+- Version 2: the motor runs for 2 seconds and stops for 2 seconds, over and over.
 - Before building the circuit, I ran the motor straight from the battery. Swapping its two wires seemed to reverse the direction, though it was hard to see.
 
 ## What I learned
@@ -42,8 +57,9 @@ The motor had no markings, so I measured it before choosing a supply. 3.3 A is f
 
 ## What broke
 
-The resistance reading jumped around too much to use while I held the probes against the motor's tabs. Pushing jumper pins through the holes in the tabs gave a steady reading.
+- **The motor didn't move at first when I ran it from code.** The upload had worked, so I checked the circuit. The wires taped to the battery weren't making good contact, and fixing that got it running.
+- **The resistance reading jumped around** while I held the probes against the motor's tabs. Pushing jumper pins through the holes in the tabs gave a steady reading.
 
-## Next
+## Run it
 
-Switch the motor from an Arduino pin with code.
+Open this folder in VS Code with PlatformIO and upload to an Arduino Uno with the battery disconnected. Then connect the battery.

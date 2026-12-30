@@ -8,7 +8,7 @@ My hands-on electronics and robotics work, one folder per build. Each one has a 
 | [Day 11: Voltage divider under load](day11-voltage-divider) | How a load pulls a divider's output down |
 | [Day 12: Reading a button](day12-button) | Arduino input in C++, with external and built-in pull-up resistors |
 | [Day 13: Charging a capacitor](day13-capacitor-charging) | How a capacitor fills, empties and holds its charge |
-| [Day 14: Switching a motor](day14-motor-transistor) | A transistor and flyback diode driving a DC motor from its own supply |
+| [Day 14: Switching a motor](day14-motor-transistor) | Arduino code driving a DC motor through a transistor, with a flyback diode and a separate supply |
 
 The day numbers follow my study plan. The days in between were theory, simulation and meter practice.
 
